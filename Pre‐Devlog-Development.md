@@ -29,7 +29,7 @@ Right now, the project does the following:
 - Track the mouse's position
 - Set the circle's position to the mouse's position
 
-Video here
+https://github.com/user-attachments/assets/aa0e44a1-a6ab-4a95-8143-dd1f30c04080
 
 Next steps:
 
