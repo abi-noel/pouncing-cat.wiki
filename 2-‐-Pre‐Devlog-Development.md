@@ -20,7 +20,7 @@ For my editor, I will be using raw Vim, no plugins. Kidding, jeez. I'm pretentio
 
 I'm afraid if any regular HTML Canvas animator looked at my code, they would be mortified. I don't have any legit reason for this, I'm just not confident in any code I write 😐. I'm using TypeScript instead of JavaScript. In all the videos I've watched, I've never seen anyone do this. I also write TypeScript like I'm writing Java, with every class in its own file and imported to one "driver" class. I don't know if that's weird, but that's what I'm doing.
 
-#### Curremt State
+#### Current State
 
 Right now, the project does the following:
 
