@@ -106,6 +106,8 @@ https://github.com/user-attachments/assets/9d176335-2600-46cf-af65-73249357194f
 
 Well look at that! We've satisfied all the requirements of the ticket! But wait...
 
+### Actual Final Implementation
+
 An incomprehensibly smart-- and humble-- person like myself might say... all we are *really* doing here is *scaling down* the vector. Can't you do that without normalization, aka not scaling it down to 1 just to scale it back to 4? Great question, me! Absolutely you can. Here's where it gets cool.
 
 You can scale a vector down without having to reduce it to a unit vector. I know, I literally just said that, but let me cook. What is a 2D vector? It's a line with an x component and a y component, with both direction and magnitude. We don't want to change the direction of the vector, we merely want the x and y components to become a *fraction* of what they currently are. 
