@@ -2,6 +2,8 @@
 
 [Constant Object Movement](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=98008269&issue=abi-noel%7Cpouncing-cat%7C4)
 
+Parent: [Rudimentary Behavior](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=97086437&issue=abi-noel%7Cpouncing-cat%7C3)
+
 ### Approach
 
 I wanted to see if I could come up with this tracking behavior on my own before looking an answer up (asking ChatGPT). Granted, I knew whatever I came up with was gonna be horribly unoptimized and suboptimal, but I still wanted to try. Here's what I came up with.
