@@ -15,8 +15,8 @@ I know I said I wanted to try to figure out as much of this project as I could o
 Ok, I didn't go into much detail with Chat but looks like I was sort of overthinking it. We should be able to have an enum containing the names of the animations we want to perform. For now, it'll just be `'chase'` and `'pounce'`. This will take some refactoring of our `animate()` function to have a `switch` testing `currentAnimation`. 
 
 Maybe we could do something like this:
-- If the conditions for pouncing are met, set `currentAnimation` to `pounce`
-- Else, leave `currentAnimation` set to `chase`
+- If the conditions for pouncing are met, set `currentAnimation` to `'pounce'`
+- Else, leave `currentAnimation` set to `'chase'`
 - If the current animation is `'chase'`, continue chasing by calling `chase()`
 - If the current animation is `'pounce'`, continue pouncing by calling `pounce()`
 
@@ -150,7 +150,7 @@ Increment the frame count on every animation cycle. Do this in the `animate` fun
 
 #### Step 2
 
-Store the first frame of the pounce. Do this in the `pounce` function with the following check:
+Store the first frame of the pounce. Do this in the `pounce()` function with the following check:
 
 ```typescript
 if (this.pounceAnimationStartedFrame === 0)
@@ -323,7 +323,7 @@ if (distance > this.POUNCE_THRESHOLD - this.POUNCE_BUFFER) {
 }
 ```
 
-within `sit()`. At face value, the use of `POUNCE_BUFFER` may not be obvious. A person may look at this and think "hey, this tries to `chase` while within the `POUNCE_THRESHOLD` instead of chasing only when the cursor exits that threshold", and they are sort of right. But remember, if the cursor happens to be in between the buffer and the pounce threshold, `chase()` will just set the animation back to `pounce`. This ensures that a pounce can start without needing the mouse to move out of range and then back in range.
+within `sit()`. At face value, the use of `POUNCE_BUFFER` may not be obvious. A person may look at this and think "hey, this tries to `chase` while within the `POUNCE_THRESHOLD` instead of chasing only when the cursor exits that threshold", and they are sort of right. But remember, if the cursor happens to be in between the buffer and the pounce threshold, `chase()` will just set the animation back to `'pounce'`. This ensures that a pounce can start without needing the mouse to move out of range and then back in range.
 
 https://github.com/user-attachments/assets/015d0003-d201-4f69-98d1-744ecfe746fa
 
