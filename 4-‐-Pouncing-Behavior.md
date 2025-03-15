@@ -26,6 +26,8 @@ Man bro my brain is not braining right now.
 
 How are `pounce()` and `chase()` going to remember their place in the animation? Wait I take it back, this is not relevant until I start using sprites (Abigail from the Future: Nope). Spoiler alert-- I think I can use a count variable that keeps track of the number of times each method has been called and resets once it renders all the frames of a particular animation.
 
+### Requirement 1
+
 The cat (circle) should probably keep track of its current animation. Let's make it a property.
 
 Ok, that went very smoothly. Here's what I have added:
@@ -133,14 +135,16 @@ Here are the requirements I jotted down on this ticket:
 - [ ] Cat should stall for a bit before pouncing
 - [ ] Cat should not pounce if mouse is out of range
 - [ ] Cat should not pounce if mouse is too close
-- [ ] Cat pounce destination should be set once it begins leap (i.e. user should be able to anticipate the pounce and move the mouse out of the way)
 - [ ] Maybe we should have the pouncing behavior start at < 300px and only get cut off if the mouse exits 350px or something.
+- [ ] Cat pounce destination should be set once it begins leap (i.e. user should be able to anticipate the pounce and move the mouse out of the way)
 - [ ] Cat should not pounce if mouse is not moving
 - [ ] ~Cat pounce velocity should be constant (maybe add acceleration in future iterations)~
 
 We've already accomplished the first one-- initiating the pounce. That's where we left off before this little digression. 
 
 - [x] Cat should pounce if mouse is within threshhold
+
+### Frame Tracking
 
 Now, before moving on to number two, we need to put in the tracking logic in so we can start and stop animations. Let's make `frameCount` and `pounceAnimationStartedFrame` variables and the following readonly variables: `POUNCE_THRESHOLD`, `POUNCE_DURATION`, and `POUNCE_SPEED`. We just want to solve that eternal pouncing bug we saw in the previous video.
 
@@ -190,7 +194,11 @@ Ok, let's check it out.
 
 https://github.com/user-attachments/assets/53ac759d-9a0c-4ce2-80e3-a15b47340ea1
 
-Perfect! That's exactly what we expected it to do. We never set the animation back to `'chase'` after the pounce, which is why it stays still after the pounce. Let's start on the second requirement:
+Perfect! That's exactly what we expected it to do. We never set the animation back to `'chase'` after the pounce, which is why it stays still after the pounce. 
+
+### Requirements 2-5
+
+Let's start on the second requirement:
 
 - [ ] Cat should stall for a bit before pouncing
 
@@ -276,6 +284,8 @@ Hey, we knocked out four in one!
 - [x] Cat should not pounce if mouse is too close
 - [x] Maybe we should have the pouncing behavior start at < 300px and only get cut off if the mouse exits 350px or something.
 
+### Requirement 6
+
 Now on to
 
 - [ ] Cat pounce destination should be set once it begins leap (i.e. user should be able to anticipate the pounce and move the mouse out of the way)
@@ -328,6 +338,8 @@ within `sit()`. At face value, the use of `POUNCE_BUFFER` may not be obvious. A 
 https://github.com/user-attachments/assets/015d0003-d201-4f69-98d1-744ecfe746fa
 
 - [x] Cat pounce destination should be set once it begins leap (i.e. user should be able to anticipate the pounce and move the mouse out of the way)
+
+### Requirements 7 and 8
 
 Alright, we've checked off all of the requirements except two (we know why the second is stricken through from our previous devlog):
 
