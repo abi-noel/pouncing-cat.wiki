@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/925a53ef-ff00-48f8-b620-38ae166ff36e
 
 I should've seen this coming. It only moves in cardinal directions. It doesn't ease up and down, it moves in a perfect diagonal until it reaches the x or y axis relative to the circle's center, and then moves along that axis. That's gross. We want the circle to be able to move along any arbitrary angle.
 
-### Suggested Implementation
+#### Suggested Implementation
 
 Let's implement ChatGPT's suggestion. But, per the guidelines of this devlog, let us first explain to ourselves how it works.
 
@@ -108,7 +108,7 @@ https://github.com/user-attachments/assets/9d176335-2600-46cf-af65-73249357194f
 
 Well look at that! We've satisfied all the requirements of the ticket! But wait...
 
-### Final Implementation
+#### Final Implementation
 
 An incomprehensibly smart-- and humble-- person like myself might say... all we are *really* doing here is *scaling down* the vector. Can't you do that without normalization, aka not scaling it down to 1 just to scale it back to 4? Great question, me! Absolutely you can. Here's where it gets cool.
 
