@@ -81,7 +81,7 @@ if (distance > this.pounceThreshhold) {
 }
 ```
 
-Ok. Now if all goes well, the moment the circle stops moving when it enters the pounce threshhold, we should see the `pounce` output in the console and the circle should stop moving indefinitely since we aren;t resetting `currentAnimation` anywhere. Let's see...
+Ok. Now if all goes well, the moment the circle stops moving when it enters the pounce threshhold, we should see the `pounce` output in the console and the circle should stop moving indefinitely since we aren't resetting `currentAnimation` anywhere. Let's see...
 
 Yep! All is as expected, except that the circle actually disappears instead of staying frozen because it's not getting drawn at all.
 
