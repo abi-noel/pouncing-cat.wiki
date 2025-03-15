@@ -1,10 +1,10 @@
-### Ticket
+## Ticket
 
 [Pouncing Behavior](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=98008686&issue=abi-noel%7Cpouncing-cat%7C5)
 
 Parent: [Rudimentary Behavior](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=97086437&issue=abi-noel%7Cpouncing-cat%7C3)
 
-### Approach
+## Approach
 
 I can't lie, I have not really thought much about how to accomplish this... or really any of the secondary animations. 
 
