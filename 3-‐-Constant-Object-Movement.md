@@ -6,7 +6,7 @@ Parent: [Rudimentary Behavior](https://github.com/users/abi-noel/projects/1/view
 
 ### Approach
 
-I wanted to see if I could come up with this tracking behavior on my own before looking an answer up (asking ChatGPT). Granted, I knew whatever I came up with was gonna be horribly unoptimized and suboptimal, but I still wanted to try. Here's what I came up with.
+I wanted to see if I could come up with this tracking behavior on my own before looking an answer up (asking ChatGPT). Granted, I knew whatever I came up with was gonna be horribly unoptimized, but I still wanted to try. Here's what I came up with.
 
 Imagine you have this 100px by 100px canvas with a circle in the middle. Observe the cursors at different positions below.
 
