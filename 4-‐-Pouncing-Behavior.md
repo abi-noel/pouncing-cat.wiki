@@ -313,6 +313,7 @@ Now, I will admit, I did hit an interesting little roadblock here that, frankly,
 public genRandomNumBetween(min: number, max: number): number {
   return Math.random() * (max - min) + min;
 }
+```
 
 The issue is glaring to me now, but let me take you through how I discovered it. I quickly recognized that the condition `framesSincePounceStart === this.shimmyDuration + 1` always evaluated to false. A simple log of the values demonstrated that `shimmyDuration` was a floating point value. DUH ABIGAIL! `Math.random()` has never outputted a whole number-- not in Java, not in JavaScript. In Java, you could just cast the randomly generated number to an `int`, but in JavaScript, the way to rectify this is just to round the output. So I changed the `genRandomNumberBetween` function to return the `floor`ed version of the number. This solved the problem.
 
