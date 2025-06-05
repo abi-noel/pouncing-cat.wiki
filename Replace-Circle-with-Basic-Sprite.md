@@ -24,12 +24,11 @@ In the `init()` function of `Circle`, I waited until the image was loaded, and s
 
 ```typescript
   this.spriteSheet.onload = () => {
-    // store the image source
-    this.spriteSheet.src = "./Sprite-0001-Recovered.png";
-
     // start mouse position event listener
     this.trackMouse();
   };
+  // store the image source
+  this.spriteSheet.src = "./Sprite-0001-Recovered.png";
 ```
 I thought the `onload` was overkill since I'm just loading a locally stored file from the proejct, but Chat said I had to. It worked without it though.
 
@@ -133,3 +132,50 @@ If `distanceY` is greater than `distanceX`. use the north-facing sprite.
 Of course, all other quadrants (left, south) will follow this pattern. I know I keep interchanging east with right, but I'm bad at cardinal directions so give me a break. Imma use east when I want to and right when I want to.
 
 Ok. Uh. Is it time?
+
+### Frame Cycling
+
+I think we're gonna have to do a similar frame tracking mechanism to what we did with `pounce`. I don't know how else we could do this otherwise honestly. This means we'll have a `chaseAnimationStarted` to store the first frame that a `chase` starts alongside `pounceAnimationStarted`.
+
+--------
+
+So Imma be honest, I got in the _zone_ yesterday and ended up doing some crazy code (at least crazy to me). I need to try to remember my thought process on all this.
+
+I had decided that I needed frame tracking. We need to detect every time we enter `chase` for the first time. We've done this before. Create a `chaseAnimationStarted` and initialize it to 0. If we enter `chase` and it is still 0, we know we're on the first frame. Store `frameCount` in that variable.
+
+We also need to know the amount of frames that have passes since `chase` started. So the code for these small updates looks like this:
+
+```typescript
+public chase(...): void {
+  // If the start frame hasn't been initialized, set it to the current frame count
+  if (this.chaseAnimationStartedFrame === 0) {
+    this.chaseAnimationStartedFrame = this.frameCount;
+  }
+  // Calculate how long we have been in this animation
+  let framesSinceChaseStart =
+    this.frameCount - this.chaseAnimationStartedFrame;
+...
+```
+
+This is where I stalled out for a little. I knew what I needed to do, but the code didn't come to me right away. I was thinking I'd need to do something with `framesSinceChaseStart % 8 === 0`, because every time the `chase` frame count is divisible by 8, we need to restart the frame cycle. Except technically not when it is divisible by 8, but 7, since we want a zero-based number to use for frames. 
+
+I stared at this for awhile. As long as I could think of a way to increment the frames and cycle infinitely from 0 to 7, then this would be a piece of cake. There was definitely a way to get this working if I stayed on the same track, but I had an epiphany.
+
+JavaScript Generator Functions.
+
+Dude, I had just read about these earlier in the day. I was looking at MDN's Baseline Widely Available list for 2025, and saw something about generators. I saw the syntax and had a PTSD panic attack (`function*`), but once I got over that, I did some research and watched a video on them, because there was nothing else to be doing at work.
+
+I learned that they were basically useless. Or so I thought. They were basically RxJS Observables but less cool. The only sorta cool use case I remembered was that they could be used as iterators and to help your computer handle infinite loops.
+
+Now, don't get me wrong, I never understood iterators, even in C++. I mean, they were easy to use, but when do I use one over a `for` loop? I guess when you had a more complex data structure. But still. College sadly never answered that question for me.
+
+Fast forward to yesterday. I need a way to track frames, but this mechanism had to be separate from the `animate()` function. It had to be able to remember its place, but not execute the whole loop right then. It needed to support infinite looping as long as the cat was still chasing. It was here that my brain exploded, and I saw the universe untangle before my very eyes.
+
+![image](https://github.com/user-attachments/assets/300a8b73-8e61-401c-9bc0-0f803404c333)
+
+Look at the switch-up:
+
+![image](https://github.com/user-attachments/assets/d5592c03-15ac-4075-8c79-ab98d754b45b)
+
+![image](https://github.com/user-attachments/assets/e6bb6926-b399-43f2-841d-d7065ae4a36a)
+
