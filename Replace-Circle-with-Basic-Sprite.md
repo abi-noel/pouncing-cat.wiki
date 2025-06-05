@@ -171,7 +171,7 @@ Now, don't get me wrong, I never understood iterators, even in C++. I mean, they
 
 Fast forward to yesterday. I need a way to track frames, but this mechanism had to be separate from the `animate()` function. It had to be able to remember its place, but not execute the whole loop right then. It needed to support infinite looping as long as the cat was still chasing. It was here that my brain exploded, and I saw the universe untangle before my very eyes.
 
-![image](https://github.com/user-attachments/assets/300a8b73-8e61-401c-9bc0-0f803404c333)
+![homer-simpson-levitating](https://github.com/user-attachments/assets/45ea28d7-753a-4e21-8be8-0c969d902894)
 
 Look at the switch-up:
 
@@ -179,3 +179,4 @@ Look at the switch-up:
 
 ![image](https://github.com/user-attachments/assets/e6bb6926-b399-43f2-841d-d7065ae4a36a)
 
+Alright, so how does this work?
