@@ -159,7 +159,9 @@ public chase(...): void {
 
 This is where I stalled out for a little. I knew what I needed to do, but the code didn't come to me right away. I was thinking I'd need to do something with `framesSinceChaseStart % 8 === 0`, because every time the `chase` frame count is divisible by 8, we need to restart the frame cycle. Except technically not when it is divisible by 8, but 7, since we want a zero-based number to use for frames. 
 
-I stared at this for awhile. As long as I could think of a way to increment the frames and cycle infinitely from 0 to 7, then this would be a piece of cake. There was definitely a way to get this working if I stayed on the same track, but I had an epiphany.
+I also made an `offsets` `readonly` array of `number`s that just held the different pixel offsets (0, 32, 64, 96, 128, 160, 192, 224) for now. I might keep this, I might change it, we'll see.
+
+I stared at this for awhile. As long as I could think of a way to increment the frames and cycle infinitely from 0 to 7, then this would be a piece of cake. I could use that as the index accessor for the array. There was definitely a way to get this working if I stayed on the same track, but I had an epiphany.
 
 JavaScript Generator Functions.
 
@@ -167,9 +169,9 @@ Dude, I had just read about these earlier in the day. I was looking at MDN's Bas
 
 I learned that they were basically useless. Or so I thought. They were basically RxJS Observables but less cool. The only sorta cool use case I remembered was that they could be used as iterators and to help your computer handle infinite loops.
 
-Now, don't get me wrong, I never understood iterators, even in C++. I mean, they were easy to use, but when do I use one over a `for` loop? I guess when you had a more complex data structure. But still. College sadly never answered that question for me.
+Now, don't get me wrong, I never understood iterators, even in C++. I mean, they were easy to use, but when do I use one over a `for` loop? I guess when you had a more complex data structure. But still. I didn't understand their use cases. College sadly never answered that question for me.
 
-Fast forward to yesterday. I need a way to track frames, but this mechanism had to be separate from the `animate()` function. It had to be able to remember its place, but not execute the whole loop right then. It needed to support infinite looping as long as the cat was still chasing. It was here that my brain exploded, and I saw the universe untangle before my very eyes.
+Fast forward to yesterday. I needed a way to track frames, but this mechanism had to be separate from the `animate()` function. It had to be able to remember its place, but not execute the whole loop right then. It needed to support infinite looping as long as the cat was still chasing. It was here that my brain exploded, and I saw the universe untangle before my very eyes.
 
 ![homer-simpson-levitating](https://github.com/user-attachments/assets/45ea28d7-753a-4e21-8be8-0c969d902894)
 
@@ -180,3 +182,33 @@ Look at the switch-up:
 ![image](https://github.com/user-attachments/assets/e6bb6926-b399-43f2-841d-d7065ae4a36a)
 
 Alright, so how does this work?
+
+I decided to put the generator-iterator in the `helpers.ts` file, either though it's not technically a helper. Is it? Idk. 
+
+Anyway, I need this function to emit the numbers 0-7 on a loop. That's easy.
+
+```typescript
+export function* offsetIterator(): Generator<number> {
+  let count = 0;
+  while (true) {
+    if (count < 7) count++;
+    else count = 0;
+
+    yield count;
+  }
+}
+```
+
+We got an infinite loop, incrementing `count` as long as it is less than 7, and resetting it if it's 8. `yield` is crazy to me. It's not often I use a brand new keyword in a language. This function, whenever called, just resumes wherever it left off last time. So good.
+
+So now, in `chase()`, I can just do this
+
+```typescript
+if ((this.offsetIndex = -1)) {
+  this.offsetIndex = this.offsets[0];
+}
+
+offsetIndex = this.iterator.next().value;
+```
+
+instead of the whole `chaseAnimationStarted === 0` check. `offsetIndex` is initialized to -1, and set back to -1 at the end of a `chase`, same principle as we did before. So on the first frame, `offsetIndex` is initialized to 0, because the first emition of the generator is 0. And on and on and on it goes.
