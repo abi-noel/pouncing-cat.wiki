@@ -204,7 +204,7 @@ We got an infinite loop, incrementing `count` as long as it is less than 7, and 
 So now, in `chase()`, I can just do this
 
 ```typescript
-if ((this.offsetIndex = -1)) {
+if (this.offsetIndex === -1) {
   this.offsetIndex = this.offsets[0];
 }
 
@@ -212,3 +212,34 @@ offsetIndex = this.iterator.next().value;
 ```
 
 instead of the whole `chaseAnimationStarted === 0` check. `offsetIndex` is initialized to -1, and set back to -1 at the end of a `chase`, same principle as we did before. So on the first frame, `offsetIndex` is initialized to 0, because the first emition of the generator is 0. And on and on and on it goes.
+
+### Direction Detection Implementation
+
+In concept this was really simple, but the code is currently gross. I have a ticket to refactor all this later. In `chase()` after storing the `offsetIndex`, I want to check the position of the cursor against the position of the cat. We already talked about how to detect this above, so here is the very rough first iteration of the very rough code.
+
+```typescript
+if (
+  this.position.x <= this.mousePosition.x &&
+  !(absDistanceY >= absDistanceX)
+) {
+  this.yOffset = 0;
+} else if (
+  this.position.x >= this.mousePosition.x &&
+  !(absDistanceY >= absDistanceX)
+) {
+  this.yOffset = 32;
+  } else if (
+  this.position.y >= this.mousePosition.y &&
+  !(absDistanceX >= absDistanceY)
+) {
+  this.yOffset = 64;
+  } else if (
+  this.position.y <= this.mousePosition.y &&
+  !(absDistanceX >= absDistanceY)
+) {
+  this.yOffset = 96;
+  } else {
+  this.yOffset = 0;
+}
+```
+
