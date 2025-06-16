@@ -243,3 +243,4 @@ if (
 }
 ```
 
+I had to get the absolute value of `distanceX` and `distanceY` because after logging them out I realized they are often negative. In plain English, if the cat is to the left of the cursor and the `x` distance exceeds the `y` distance, walk right; or if the cat is to the right of the cursor and the `x` distance exceeds the `y` distance, walk left; or if the cat is below the cursor and the `y` distance exceeds the `x` distance, walk up; or if the cat is above the cursor and the `y` distance exceeds the `x` distance, walk down.
