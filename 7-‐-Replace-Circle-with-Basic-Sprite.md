@@ -244,3 +244,13 @@ if (
 ```
 
 I had to get the absolute value of `distanceX` and `distanceY` because after logging them out I realized they are often negative. In plain English, if the cat is to the left of the cursor and the `x` distance exceeds the `y` distance, walk right; or if the cat is to the right of the cursor and the `x` distance exceeds the `y` distance, walk left; or if the cat is below the cursor and the `y` distance exceeds the `x` distance, walk up; or if the cat is above the cursor and the `y` distance exceeds the `x` distance, walk down.
+
+Without further ado, here is the first working iteration of Pouncing Cat (better name pending):
+
+// TODO take video
+
+Now I have some smaller fixes/refactors I need to make.
+- Make cat pounce land on cursor instead of the tail being the primary coordinate for it
+- [Normalize frame rate](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=98287111&issue=abi-noel%7Cpouncing-cat%7C13)
+- [Frame flickering after pounce](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=114032327&issue=abi-noel%7Cpouncing-cat%7C16)
+- [Miscellaneous refactoring](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=113987280&issue=abi-noel%7Cpouncing-cat%7C14)
