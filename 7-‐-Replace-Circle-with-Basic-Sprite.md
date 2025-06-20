@@ -247,10 +247,80 @@ I had to get the absolute value of `distanceX` and `distanceY` because after log
 
 Without further ado, here is the first working iteration of Pouncing Cat (better name pending):
 
-// TODO take video
+https://github.com/user-attachments/assets/45919199-39a8-4ffc-be51-7c80a1690bd2
 
 Now I have some smaller fixes/refactors I need to make.
 - Make cat pounce land on cursor instead of the tail being the primary coordinate for it
+- Add comments
 - [Normalize frame rate](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=98287111&issue=abi-noel%7Cpouncing-cat%7C13)
 - [Frame flickering after pounce](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=114032327&issue=abi-noel%7Cpouncing-cat%7C16)
 - [Miscellaneous refactoring](https://github.com/users/abi-noel/projects/1/views/1?pane=issue&itemId=113987280&issue=abi-noel%7Cpouncing-cat%7C14)
+
+After some very shallow thought, I think I'm going to leave adding iterators for `pounce` and `tryShimmy` for whenever I get full sprites in for them. It's hard for me to visualize it right now and I'm wondering if I even need one for `pounce` since it's not supposed to loop like `chase`.
+
+But I did go ahead and normalize the frame rate. I initially only called `cat.selectAnimation()` every frame, which occurred 10 times per second. This meant the cat was only drawn 10 times per second, which in turn meant that the cat position was only updated 10 times per second. The sprite frames had slown down, but so did the velocity of the cat.
+
+To fix this, I simply tried increasing the `CHASE_SPEED` and `POUNCE_SPEED`. But this caused choppy movement between animation frames since the cat jumped forward too far each frame. Instead, I allowed the cat to be drawn on each call of `requestAnimationFrame`, but only advanced the `offsetIterator` 10 times per second. 
+
+Side note: I'm just now realizing that I still need to "normalize the frame rate". This whole time I've been thinking adjusting the FPS would fix the rapid frame cycling, but I need to normalize them both in their own ways:
+
+- The animation frame rate should be 60 FPS on all displays
+- The sprite frame rate should be 10 FPS on all displays
+
+First, let's normalize the global framerate. This is very similar to how we track frames for `pounce()`. The logic will be in `animationDriver.ts`.
+
+We need two variables (I just relearned that if you have a constant member variable it should be static):
+
+```typescript
+// how often to shift spritesheet frames per second
+private static readonly GLOBAL_FPS = 60;
+
+// how many milliseconds should pass per spritesheet frame
+private static readonly MS_PER_GLOBAL_FRAME =
+  1000 / AnimationDriver.GLOBAL_FPS;
+```
+
+Then, in the beginning of `animate()` we're going to measure the time passed using `window.performance.now()`. If the time passed is less than `MS_PER_GLOBAL_FRAME`, then we'll force an early return. If it's not, we'll store the system time as the previous global frame.
+
+```typescript
+public animate = () => {
+  // the epoch time at the time that this function was called
+  let msNow = window.performance.now();
+
+  // how many milliseconds have passed since the previous global frame was drawn
+  const msPassedGlobal = msNow - this.prevGlobalFrameMs;
+
+  // schedule the next animation frame
+  requestAnimationFrame(this.animate);
+
+  // if ms passed hasn't exceeded the max global ms per frame
+  if (msPassedGlobal < AnimationDriver.MS_PER_GLOBAL_FRAME) return;
+
+  // if the function didn't return early, store the global ms frame
+  this.prevGlobalFrameMs = msNow;
+
+  ...
+```
+
+It's basically the same principle for the sprite frame rate, except instead of returning early, we're gonna set a flag that determines if the sprite frame should advance or not:
+
+```typescript
+// if the ms passed hasn't exceeded the max ms per sprite frame
+if (msPassedSprite < AnimationDriver.MS_PER_SPRITE_FRAME) {
+  // the sprite should not advance
+  this.shouldAdvance = false;
+} else {
+  // set prev sprite frame ms to the current time as the last time the sprite advanced
+  this.prevSpriteFrameMs = msNow;
+
+  this.shouldAdvance = true;
+}
+```
+
+Then, in `chase()`, we only increment the iterator if this flag is true.
+
+```typescript
+if (this.shouldAdvance) {
+  this.offsetIndex = this.iterator.next().value;
+}
+```
